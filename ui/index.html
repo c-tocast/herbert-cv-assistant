@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herbert</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar" class="topbar">
+      <div class="drag-bg pywebview-drag-region" id="dragBg"></div>
+      <div class="tb-group">
+        <button id="btnMenu" class="icon-btn" type="button" data-icon="menu" data-i18n-aria="aria.menu" aria-haspopup="dialog"></button>
+        <button id="btnSessions" class="icon-btn" type="button" data-icon="grid" data-i18n-aria="aria.sessions" aria-haspopup="listbox"></button>
+        <button id="btnSearch" class="icon-btn" type="button" data-icon="search" data-i18n-aria="aria.search"></button>
+      </div>
+      <button id="projectTab" class="proj-tab" type="button" data-i18n-aria="aria.model" aria-haspopup="dialog">
+        <span class="chip" aria-hidden="true">H</span>
+        <span id="modelLabel" class="proj-label"></span>
+      </button>
+      <div id="tabs" class="tabs" role="tablist" data-i18n-aria="aria.tabs"></div>
+      <button id="btnNew" class="icon-btn" type="button" data-icon="plus" data-i18n-aria="aria.newSession"></button>
+      <div class="tb-spacer"></div>
+      <div class="lang" role="group" data-i18n-aria="aria.lang">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="win-ctrls">
+        <button id="btnMin" class="win-btn" type="button" data-icon="minimize" data-i18n-aria="aria.minimize"></button>
+        <button id="btnMax" class="win-btn" type="button" data-icon="maximize" data-i18n-aria="aria.maximize"></button>
+        <button id="btnClose" class="win-btn win-close" type="button" data-icon="x" data-i18n-aria="aria.close"></button>
+      </div>
+    </header>
+
+    <main id="panel" class="panel empty">
+      <div id="searchBar" class="search-bar" hidden>
+        <input id="searchInput" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="search.placeholder" data-i18n-aria="search.placeholder">
+        <span id="searchCount" class="search-count" aria-live="polite"></span>
+        <button id="searchPrev" class="icon-btn sm" type="button" data-icon="up" data-i18n-aria="aria.prev"></button>
+        <button id="searchNext" class="icon-btn sm" type="button" data-icon="down" data-i18n-aria="aria.next"></button>
+        <button id="searchClose" class="icon-btn sm" type="button" data-icon="x" data-i18n-aria="aria.closeSearch"></button>
+      </div>
+
+      <div id="scroll" class="scroll">
+        <div id="logo" class="logo" aria-hidden="true"></div>
+        <div id="thread" class="thread"></div>
+      </div>
+
+      <div id="composerZone" class="composer-zone">
+        <div class="composer" id="composer">
+          <div id="cmdPopup" class="cmd-popup" role="listbox" hidden></div>
+          <textarea id="input" rows="1" autocomplete="off" spellcheck="false" data-i18n-ph="composer.placeholder" data-i18n-aria="aria.input"></textarea>
+          <div class="composer-row">
+            <button id="btnPlus" class="icon-btn" type="button" data-icon="plus" data-i18n-aria="aria.attach" aria-haspopup="menu"></button>
+            <button id="btnModel" class="model-btn" type="button" data-i18n-aria="aria.model" aria-haspopup="dialog">
+              <span id="btnModelLabel"></span>
+              <span data-icon="chevron" class="chev"></span>
+            </button>
+            <span class="grow"></span>
+            <button id="btnSend" class="send-btn" type="button" data-icon="arrowUp" data-i18n-aria="aria.send" disabled></button>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="brand"><span class="chip" aria-hidden="true">H</span><span>Herbert</span></span>
+          <span class="status-right">
+            <button id="usagePill" class="usage-pill" type="button" aria-haspopup="dialog" aria-expanded="false" hidden></button>
+            <span id="statusText" class="status-text"></span>
+          </span>
+        </div>
+      </div>
+    </main>
+
+    <aside id="settings" class="settings" role="dialog" aria-modal="false" aria-labelledby="settingsTitle" hidden></aside>
+    <div id="overlay" class="overlay" hidden></div>
+    <div id="popoverHost"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
